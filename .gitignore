@@ -54,3 +54,10 @@ research/.DS_Store
 .Rproj.user
 
 *.udpipe
+
+#pdf book
+/pdf/
+index.log
+index.tex
+
+
