@@ -41,6 +41,11 @@ book:
       chapters:
        - 9-quality-criteria.qmd
 
+    - part: Coding with AI and presenting results
+      chapters:
+       - 10-coding-with-ai.qmd
+
+
     - part: 80-appendix.qmd
       chapters:
        - 81-glossary.qmd
