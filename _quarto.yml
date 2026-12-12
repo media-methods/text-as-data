@@ -44,6 +44,7 @@ book:
     - part: Coding with AI and presenting results
       chapters:
        - 10-coding-with-ai.qmd
+       - 11-quarto.qmd
 
 
     - part: 80-appendix.qmd

@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Valerie Hase">
+<title>11 Reporting results with Quarto – Text-as-Data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./80-appendix.html" rel="next">
+<link href="./10-coding-with-ai.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-9e3e5b9121e68b3f077afb32f2c64d95.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><link rel="stylesheet" href="files/www/custom.css">
+<link rel="stylesheet" href="ache-refresh">
+</head>
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-coding-with-ai.html">Coding with AI and presenting results</a></li><li class="breadcrumb-item"><a href="./11-quarto.html"><span class="chapter-title">11 Reporting results with Quarto</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Text-as-Data</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/media-methods/text-as-data" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Thinking of Text as Data and Preprocessing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-reading-in-text.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1 Reading in text</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-regular-expressions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2 Regular expressions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-preprocessing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3 Preprocessing text</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-text-as-data-representations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4 Text-as-data representations</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Analyzing Data</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-descriptive-insights.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5 Feature frequencies and wordclouds</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-cooccurrence.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6 Collocations &amp; co-occurrence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7-syntax.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7 Part-of-speech tagging &amp; dependency parsing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-dictionaries.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8 Dictionaries</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Quality criteria and validation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-quality-criteria.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9 Quality criteria &amp; validation</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Coding with AI and presenting results</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-coding-with-ai.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10 Coding with AI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-quarto.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">11 Reporting results with Quarto</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./80-appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./81-glossary.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">◆ Glossary</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./imprint.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Legal Notice / Contact</span></a>
+  </div>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Content</h2>
+   
+  <ul>
+<li>
+<a href="#what-is-quarto" id="toc-what-is-quarto" class="nav-link active" data-scroll-target="#what-is-quarto">1 What is Quarto?</a>
+  <ul class="collapse">
+<li><a href="#from-r-script-to-report" id="toc-from-r-script-to-report" class="nav-link" data-scroll-target="#from-r-script-to-report">1.1 From R script to report</a></li>
+  <li><a href="#what-can-we-create-with-quarto" id="toc-what-can-we-create-with-quarto" class="nav-link" data-scroll-target="#what-can-we-create-with-quarto">1.2 What can we create with Quarto?</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#getting-started" id="toc-getting-started" class="nav-link" data-scroll-target="#getting-started">2 Getting started</a>
+  <ul class="collapse">
+<li><a href="#installing-quarto" id="toc-installing-quarto" class="nav-link" data-scroll-target="#installing-quarto">2.1 Installing Quarto</a></li>
+  <li><a href="#creating-a-quarto-document" id="toc-creating-a-quarto-document" class="nav-link" data-scroll-target="#creating-a-quarto-document">2.2 Creating a Quarto document</a></li>
+  <li><a href="#source-vs.-visual-editor" id="toc-source-vs.-visual-editor" class="nav-link" data-scroll-target="#source-vs.-visual-editor">2.3 Source vs.&nbsp;visual editor</a></li>
+  <li><a href="#the-three-building-blocks-of-a-quarto-document" id="toc-the-three-building-blocks-of-a-quarto-document" class="nav-link" data-scroll-target="#the-three-building-blocks-of-a-quarto-document">2.4 The three building blocks of a Quarto document</a></li>
+  <li><a href="#the-yaml-header" id="toc-the-yaml-header" class="nav-link" data-scroll-target="#the-yaml-header">2.5 The YAML header</a></li>
+  <li><a href="#text-with-markdown" id="toc-text-with-markdown" class="nav-link" data-scroll-target="#text-with-markdown">2.6 Text with Markdown</a></li>
+  <li><a href="#code-chunks" id="toc-code-chunks" class="nav-link" data-scroll-target="#code-chunks">2.7 Code chunks</a></li>
+  <li><a href="#inline-code" id="toc-inline-code" class="nav-link" data-scroll-target="#inline-code">2.8 Inline code</a></li>
+  <li><a href="#rendering" id="toc-rendering" class="nav-link" data-scroll-target="#rendering">2.9 Rendering</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#example-a-short-text-as-data-report" id="toc-example-a-short-text-as-data-report" class="nav-link" data-scroll-target="#example-a-short-text-as-data-report">3 Example: A short text-as-data report</a>
+  <ul class="collapse">
+<li><a href="#yaml-header" id="toc-yaml-header" class="nav-link" data-scroll-target="#yaml-header">3.1 YAML header</a></li>
+  <li><a href="#introduction-and-loading-data" id="toc-introduction-and-loading-data" class="nav-link" data-scroll-target="#introduction-and-loading-data">3.2 Introduction and loading data</a></li>
+  <li><a href="#preprocessing" id="toc-preprocessing" class="nav-link" data-scroll-target="#preprocessing">3.3 Preprocessing</a></li>
+  <li><a href="#a-word-cloud" id="toc-a-word-cloud" class="nav-link" data-scroll-target="#a-word-cloud">3.4 A word cloud</a></li>
+  <li><a href="#dictionary-analysis" id="toc-dictionary-analysis" class="nav-link" data-scroll-target="#dictionary-analysis">3.5 Dictionary analysis</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">3.6 Conclusion</a></li>
+  <li><a href="#rendering-the-report" id="toc-rendering-the-report" class="nav-link" data-scroll-target="#rendering-the-report">3.7 Rendering the report</a></li>
+  </ul>
+</li>
+  <li><a href="#take-aways" id="toc-take-aways" class="nav-link" data-scroll-target="#take-aways">💡 Take-Aways</a></li>
+  <li><a href="#smart-hacks" id="toc-smart-hacks" class="nav-link" data-scroll-target="#smart-hacks">🤓 Smart Hacks</a></li>
+  <li><a href="#more-tutorials-on-this" id="toc-more-tutorials-on-this" class="nav-link" data-scroll-target="#more-tutorials-on-this">📚 More tutorials on this</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-coding-with-ai.html">Coding with AI and presenting results</a></li><li class="breadcrumb-item"><a href="./11-quarto.html"><span class="chapter-title">11 Reporting results with Quarto</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span class="chapter-title">11 Reporting results with Quarto</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>🎯 Learning goals
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through Tutorial 11, you’ll be able to…</p>
+<ul>
+<li>Explain what Quarto is and which types of outputs you can create with it</li>
+<li>Describe the three building blocks of a Quarto document: YAML header, text, and code chunks</li>
+<li>Write a short text-as-data report in Quarto and render it as an HTML file</li>
+</ul>
+</div>
+</div>
+<section id="what-is-quarto" class="level2"><h2 class="anchored" data-anchor-id="what-is-quarto">1 What is Quarto?</h2>
+<section id="from-r-script-to-report" class="level3"><h3 class="anchored" data-anchor-id="from-r-script-to-report">1.1 From R script to report</h3>
+<p>So far, we have written our code in R scripts (<code>.R</code> files). R scripts are great for <em>running</em> an analysis. But they are not great for <em>presenting</em> it: Our results end up in the console or the plots pane, and our interpretation, at best, ends up in comments (<code>#</code>).</p>
+<p>To share results, many people therefore copy numbers, tables, and plots from R into a Word document. This has three problems:</p>
+<ul>
+<li>
+<strong>Copy-paste errors</strong>: It is easy to copy the wrong number or forget to update a table.</li>
+<li>
+<strong>Outdated results</strong>: If you change steps of your analysis, you have to copy every result again.</li>
+<li>
+<strong>Lack of transparency</strong>: Readers see the results, but not the code that produced them. This makes it hard to check whether results are <strong>reproducible</strong> (see Tutorial 9).</li>
+</ul>
+<p>This is where <strong>Quarto</strong> comes in. Quarto is an open-source publishing system developed by Posit, the company behind RStudio. Quarto documents are</p>
+<blockquote class="blockquote">
+<p>files that combine text, code, and the results of this code in one document.</p>
+</blockquote>
+<p>When you <strong>render</strong> a Quarto document, Quarto runs your code and inserts the results (numbers, tables, plots) directly into your text. If your data or code changes, you simply render the document again, and all results update automatically. This idea of mixing text and code is called <strong>literate programming</strong>: According to <a href="https://doi.org/10.1093/comjnl/27.2.97">Knuth (1984)</a>, we should write programs not only to tell a computer what to do, but also to explain to <em>humans</em> what we want the computer to do.</p>
+<p>Quarto works with R, but also with Python, Julia, and Observable JavaScript.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Fun fact: This compendium was written in Quarto
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Every tutorial in this compendium is a Quarto document. This tutorial, for example, is a file called <code>11-quarto.qmd</code>. Quarto turns all tutorials into the website you are reading right now (and into a PDF version). You can find the source files on <a href="https://github.com/media-methods/text-as-data">GitHub</a>.</p>
+</div>
+</div>
+</div>
+</section><section id="what-can-we-create-with-quarto" class="level3"><h3 class="anchored" data-anchor-id="what-can-we-create-with-quarto">1.2 What can we create with Quarto?</h3>
+<p>From the same Quarto document, we can create very different outputs. Often, you only need to change a single line in your document to switch between formats:</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 30%">
+<col style="width: 53%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Output</th>
+<th style="text-align: left;">Format</th>
+<th style="text-align: left;">Typical use</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">HTML document</td>
+<td style="text-align: left;"><code>html</code></td>
+<td style="text-align: left;">reports, online appendices, sharing analyses with others</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PDF document</td>
+<td style="text-align: left;">
+<code>pdf</code>, <code>typst</code>
+</td>
+<td style="text-align: left;">papers, theses</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Word document</td>
+<td style="text-align: left;"><code>docx</code></td>
+<td style="text-align: left;">papers you want to edit with co-authors</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Presentations</td>
+<td style="text-align: left;">
+<code>revealjs</code>, <code>pptx</code>, <code>beamer</code>
+</td>
+<td style="text-align: left;">slides for a presentation in class or at a conference</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dashboards</td>
+<td style="text-align: left;"><code>dashboard</code></td>
+<td style="text-align: left;">interactive overviews of results</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Websites &amp; books</td>
+<td style="text-align: left;">project types <code>website</code>, <code>book</code>
+</td>
+<td style="text-align: left;">course materials, e.g., this compendium</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>In this tutorial, we focus on <strong>HTML documents</strong>: They open in any web browser, need no additional software (in contrast to PDFs, which require LaTeX or Typst), and are easy to share.</p>
+<p>Want to see what others have built with Quarto? Have a look at the <a href="https://quarto.org/docs/gallery/">Quarto Gallery</a>.</p>
+</section></section><section id="getting-started" class="level2"><h2 class="anchored" data-anchor-id="getting-started">2 Getting started</h2>
+<section id="installing-quarto" class="level3"><h3 class="anchored" data-anchor-id="installing-quarto">2.1 Installing Quarto</h3>
+<p>Good news: <strong>Quarto comes with RStudio</strong> (from version 2022.07 onward). If you use a recent version of RStudio, there is nothing to install. If you are unsure, update RStudio via <em>Help</em> → <em>Check for Updates</em>.</p>
+<p>Quarto needs two R packages to run R code: <code>knitr</code> and <code>rmarkdown</code>. RStudio will usually ask you to install them the first time you render a document. You can also install them yourself:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># install (only once)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"knitr"</span>, <span class="st">"rmarkdown"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="creating-a-quarto-document" class="level3"><h3 class="anchored" data-anchor-id="creating-a-quarto-document">2.2 Creating a Quarto document</h3>
+<p>In RStudio, click on <em>File</em> → <em>New File</em> → <em>Quarto Document…</em>. A window opens in which you can enter a title and your name, and select a format. Keep <em>HTML</em> selected and click on <em>Create</em>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="files/images/11_quarto_create.png" class="img-fluid figure-img" alt="Screenshot of the RStudio window 'New Quarto Document'. Document is selected on the left. The title is 'report_tvseries' and the author is 'Me'. HTML is selected as the format; the other options are PDF (Typst), PDF (LaTeX), and Word. The engine is set to Knitr, and the checkbox 'Use visual markdown editor' is ticked. At the bottom are the buttons 'Create Empty Document', 'Create', and 'Cancel'."></p>
+<figcaption>The window for creating a new Quarto document</figcaption></figure>
+</div>
+<p>RStudio opens a new document with some example content.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="files/images/11_quarto_create_file.png" class="img-fluid figure-img" alt="Screenshot of RStudio with a new, unsaved Quarto document called 'Untitled1' opened in the visual editor. The document only contains a YAML header with the title 'report_tvseries' and the author 'Me', followed by the text 'Let's go!' and an emoji."></p>
+<figcaption>A new, empty Quarto document in RStudio</figcaption></figure>
+</div>
+<p>Save it via <em>File</em> → <em>Save</em>, for example as <code>report_tvseries.qmd</code>. Quarto documents always end in <strong><code>.qmd</code></strong>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>⚠️ Where should I save my Quarto document?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Save your <code>.qmd</code> file <strong>at the top level of your project folder</strong>, i.e., next to your subfolders (and <em>not</em> inside one of them):</p>
+<pre class="text"><code>my-project/
+├── my-project.Rproj
+├── report_tvseries.qmd    &lt;- save your Quarto document here
+├── data/
+│   └── data_tvseries.csv
+├── output/
+└── scripts/</code></pre>
+<p>Why? When rendering, Quarto runs your code <strong>in the folder in which the <code>.qmd</code> file is saved</strong>, not in your project folder. If the <code>.qmd</code> file is saved at the top level of your project folder, the path <code>"data/data_tvseries.csv"</code> works just like in your R scripts. If you save it in a subfolder, e.g., <code>scripts</code>, R looks for the data in <code>scripts/data/data_tvseries.csv</code>, which does not exist.</p>
+<p>By default, Quarto saves the rendered HTML file next to your <code>.qmd</code> file. If you want it in your <code>output</code> folder instead, see the next tip.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>How do I save the HTML file directly in my <code>output</code> folder?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Create a new text file via <em>File</em> → <em>New File</em> → <em>Text File</em>, add the following two lines, and save it as <code>_quarto.yml</code> at the top level of your project folder (next to your <code>.qmd</code> file):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">output-dir</span><span class="kw">:</span><span class="at"> output</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>From now on, the Render button saves the HTML file directly in your <code>output</code> folder. Your code still runs at the top level of your project folder, so <code>"data/data_tvseries.csv"</code> keeps working.</p>
+<p>Note: Writing <code>output-dir: output</code> into the YAML header of your <code>.qmd</code> file does <em>not</em> work. Quarto silently ignores it there. The setting only works in <code>_quarto.yml</code>.</p>
+</div>
+</div>
+</div>
+</section><section id="source-vs.-visual-editor" class="level3"><h3 class="anchored" data-anchor-id="source-vs.-visual-editor">2.3 Source vs.&nbsp;visual editor</h3>
+<p>In the top left corner of a Quarto document, you can switch between two editors:</p>
+<ul>
+<li>
+<strong>Source</strong>: You see the plain text of your document, including all formatting commands (e.g., <code>**bold**</code>).</li>
+<li>
+<strong>Visual</strong>: You see your document similar to Word, e.g., <strong>bold</strong> text instead of <code>**bold**</code>. You can format text via the toolbar.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="files/images/11_quarto_code.png" class="img-fluid figure-img" alt="Screenshot of RStudio with a Quarto document opened in the source editor. The Source button in the top left corner is highlighted. The document shows plain text including Markdown commands such as ### for headings and ** for bold text."></p>
+<figcaption>The source editor: plain text with all formatting commands</figcaption></figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="files/images/11_quarto_visual.png" class="img-fluid figure-img" alt="Screenshot of RStudio with the same Quarto document opened in the visual editor. The Visual button in the top left corner is highlighted. The document shows formatted text with headings and bold text, and a toolbar for formatting."></p>
+<figcaption>The visual editor: formatted text, similar to Word</figcaption></figure>
+</div>
+<p>Both editors change the same file, so you can switch at any time. In this tutorial, we use the <strong>source editor</strong>, because it shows you what really is in your file. While learning, it helps to switch between both editors from time to time: Format something in the visual editor, then switch to the source editor to see which Markdown syntax it created.</p>
+</section><section id="the-three-building-blocks-of-a-quarto-document" class="level3"><h3 class="anchored" data-anchor-id="the-three-building-blocks-of-a-quarto-document">2.4 The three building blocks of a Quarto document</h3>
+<p>Here is a very small Quarto document:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "My first Quarto document"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>This is **bold** text. Below, we calculate 1 + 1:</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Every Quarto document consists of three building blocks:</p>
+<ol type="1">
+<li>
+<strong>YAML header</strong> (top, between the two lines <code>---</code>): settings for the whole document, e.g., title and output format</li>
+<li>
+<strong>Text</strong> formatted with <strong>Markdown</strong> (e.g., <code>## Introduction</code>, <code>**bold**</code>)</li>
+<li>
+<strong>Code chunks</strong> (between <code>```{r}</code> and <code>```</code>): R code that is run when rendering the document</li>
+</ol>
+<p>Let’s look at each building block.</p>
+</section><section id="the-yaml-header" class="level3"><h3 class="anchored" data-anchor-id="the-yaml-header">2.5 The YAML header</h3>
+<p>The YAML header contains settings for the whole document. You find a complete list of all settings for HTML documents in the <a href="https://quarto.org/docs/reference/formats/html.html">Quarto reference</a>.</p>
+<p>Each setting follows the pattern <code>key: value</code>. Here are some useful settings:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Setting</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>title: "..."</code></td>
+<td>title of the document</td>
+</tr>
+<tr class="even">
+<td><code>subtitle: "..."</code></td>
+<td>subtitle</td>
+</tr>
+<tr class="odd">
+<td><code>author: "..."</code></td>
+<td>your name</td>
+</tr>
+<tr class="even">
+<td><code>date: today</code></td>
+<td>today’s date (updated every time you render)</td>
+</tr>
+<tr class="odd">
+<td><code>format: html</code></td>
+<td>output format, e.g., <code>html</code>, <code>pdf</code>, or <code>docx</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>toc: true</code></td>
+<td>adds a table of contents</td>
+</tr>
+<tr class="odd">
+<td><code>lang: en</code></td>
+<td>language of the document, e.g., <code>en</code> or <code>de</code> (needed, e.g., for correct hyphenation)</td>
+</tr>
+</tbody>
+</table>
+<p>Some settings belong to a specific format. These are <strong>indented</strong> below the format. For example, to add a table of contents to an HTML document:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>YAML is picky about spaces
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Indentation matters in YAML: Use <strong>two spaces</strong> per level (no tabs!) and leave a space after each colon. Here are some typical mistakes (examples adapted from <a href="https://charlotte.quarto.pub/cascadia/">C. Wickham, 2024</a>):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th>YAML</th>
+<th>Valid?</th>
+<th>Why?</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>format:html</code></td>
+<td>❌</td>
+<td>no space after the colon</td>
+</tr>
+<tr class="even">
+<td>
+<code>format:</code> + next line <code>html</code> (not indented)</td>
+<td>❌</td>
+<td>
+<code>html</code> is not indented, so Quarto does not know it belongs to <code>format</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code>format: html</code></td>
+<td>✅</td>
+<td>space after the colon</td>
+</tr>
+<tr class="even">
+<td>
+<code>format:</code> + next line <code>html</code> (indented by two spaces)</td>
+<td>✅</td>
+<td>
+<code>html</code> is indented by two spaces</td>
+</tr>
+</tbody>
+</table>
+<p>If your document does not render and the error message mentions YAML, check your indentation first.</p>
+</div>
+</div>
+</div>
+</section><section id="text-with-markdown" class="level3"><h3 class="anchored" data-anchor-id="text-with-markdown">2.6 Text with Markdown</h3>
+<p>Text in Quarto documents is formatted with <strong>Markdown</strong>, a simple way of formatting plain text:</p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th>You type…</th>
+<th>You get…</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code># Heading</code></td>
+<td>a level 1 heading</td>
+</tr>
+<tr class="even">
+<td><code>## Heading</code></td>
+<td>a level 2 heading (and so on)</td>
+</tr>
+<tr class="odd">
+<td><code>**bold**</code></td>
+<td><strong>bold</strong></td>
+</tr>
+<tr class="even">
+<td><code>*italic*</code></td>
+<td><em>italic</em></td>
+</tr>
+<tr class="odd">
+<td><code>`code`</code></td>
+<td><code>code</code></td>
+</tr>
+<tr class="even">
+<td><code>- item</code></td>
+<td>a bullet point</td>
+</tr>
+<tr class="odd">
+<td><code>1. item</code></td>
+<td>a numbered list</td>
+</tr>
+<tr class="even">
+<td><code>[Quarto](https://quarto.org)</code></td>
+<td>a link: <a href="https://quarto.org">Quarto</a>
+</td>
+</tr>
+<tr class="odd">
+<td><code>![Caption](files/image.png)</code></td>
+<td>an image with a caption</td>
+</tr>
+</tbody>
+</table>
+<p>Leave an <strong>empty line</strong> before and after headings and lists. Otherwise, Quarto may not recognize them.</p>
+<p>You can also write tables in Markdown. Since they are tedious to type by hand, it is easiest to insert them via the visual editor (<em>Insert</em> → <em>Table</em>). For an overview of all Markdown commands, see the <a href="https://quarto.org/docs/authoring/markdown-basics.html">Markdown Basics</a> page of the Quarto documentation.</p>
+</section><section id="code-chunks" class="level3"><h3 class="anchored" data-anchor-id="code-chunks">2.7 Code chunks</h3>
+<p>Code chunks contain the R code that Quarto runs when rendering. A code chunk starts with <code>```{r}</code> and ends with <code>```</code>. You can insert a new chunk via the green <em>+C</em> button at the top of the editor or with the shortcut <code>Ctrl + Alt + I</code> (Mac: <code>Cmd + Option + I</code>).</p>
+<p>You can run code chunks while writing your document, just like code in an R script: Click on the green arrow (▶) in the top right corner of a chunk or use <code>Ctrl + Shift + Enter</code> (Mac: <code>Cmd + Shift + Enter</code>). The results appear directly below the chunk.</p>
+<p>With <strong>chunk options</strong>, we decide how a chunk is treated. Chunk options are written at the top of a chunk, each in its own line starting with <code>#|</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: load-data</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read.csv2</span>(<span class="st">"data/data_tvseries.csv"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here are the most important chunk options:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Chunk option</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>label: load-data</code></td>
+<td>gives the chunk a name (no spaces!), which helps to find errors</td>
+</tr>
+<tr class="even">
+<td><code>echo: false</code></td>
+<td>hides the code, but shows the results</td>
+</tr>
+<tr class="odd">
+<td><code>eval: false</code></td>
+<td>shows the code, but does not run it</td>
+</tr>
+<tr class="even">
+<td><code>include: false</code></td>
+<td>runs the code, but shows neither code nor results</td>
+</tr>
+<tr class="odd">
+<td><code>warning: false</code></td>
+<td>hides warnings</td>
+</tr>
+<tr class="even">
+<td><code>message: false</code></td>
+<td>hides messages (e.g., when loading packages)</td>
+</tr>
+</tbody>
+</table></section><section id="inline-code" class="level3"><h3 class="anchored" data-anchor-id="inline-code">2.8 Inline code</h3>
+<p>Often, we want to report a single result <em>within</em> a sentence, e.g., the number of TV series in our data. Instead of typing the number by hand, we can use <strong>inline code</strong>: R code between <code>`r</code> and <code>`</code>. For example, the following text…</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Our data contains <span class="in">`r nrow(data)`</span> TV series.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>… becomes “Our data contains 900 TV series.” when rendering. If the data changes, the number updates automatically. No more copy-paste errors! 🎉</p>
+</section><section id="rendering" class="level3"><h3 class="anchored" data-anchor-id="rendering">2.9 Rendering</h3>
+<p>Rendering turns your <code>.qmd</code> file into the final document. To render, click on the <strong>Render</strong> button (blue arrow) at the top of the editor or use the shortcut <code>Ctrl + Shift + K</code> (Mac: <code>Cmd + Shift + K</code>).</p>
+<p>When you render, two things happen in the background:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="files/images/11_render_workflow.png" class="img-fluid figure-img" alt="Three boxes connected by arrows: a .qmd file with text and code; knitr runs the R code and creates an .md file with text and results; Pandoc converts it into an HTML file or other formats such as PDF, Word, slides, or websites"></p>
+<figcaption>What happens when you render a Quarto document</figcaption></figure>
+</div>
+<ol type="1">
+<li>The R package <code>knitr</code> runs all code chunks and inline code and creates a Markdown file (<code>.md</code>) that contains your text and the results.</li>
+<li>The program <strong>Pandoc</strong> converts this Markdown file into the final format, e.g., HTML.</li>
+</ol>
+<p>The result, here <code>report_tvseries.html</code>, is saved <strong>in the same folder as your <code>.qmd</code> file</strong>. RStudio shows a preview of the document in the <em>Viewer</em> pane or in a new window. You can also open the HTML file in any web browser, e.g., by double-clicking it in your file explorer.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>The preview does not open in RStudio?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Click on the small gear icon next to the <em>Render</em> button and select <em>Preview in Viewer Pane</em>. Then, render again. With <em>Preview in Window</em>, the document opens in your web browser instead (<a href="https://lmu-osc.github.io/introduction-to-Quarto/">Pargent et al., 2024</a>).</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>⚠️ Rendering starts from scratch
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When you render a document, Quarto runs your code in a <strong>new, empty R session</strong>. It does <em>not</em> know any objects or packages from your current R session (your <em>Environment</em> pane).</p>
+<p>This means: Everything your document needs must be <strong>inside the document</strong>, in the right order. Load all packages and read in your data in the first code chunks. Otherwise, you get errors such as:</p>
+<ul>
+<li>
+<code>object 'data' not found</code>: You created <code>data</code> in your console or in an R script, but not in the document.</li>
+<li>
+<code>could not find function "corpus"</code>: You loaded <code>quanteda</code> in your console, but not in the document.</li>
+</ul>
+<p>If rendering fails, look at the <em>Background Jobs</em> tab next to the console: It tells you in which chunk (and line) the error occurred. This is where chunk labels help!</p>
+<p>Tip: Before rendering, restart R (<em>Session</em> → <em>Restart R</em>) and run all chunks (<code>Ctrl + Alt + R</code>, Mac: <code>Cmd + Option + R</code>). If this works without errors, rendering usually works, too.</p>
+</div>
+</div>
+<p>You can also activate <em>Render on Save</em> (checkbox at the top of the editor). Then, RStudio renders your document every time you save it.</p>
+</section></section><section id="example-a-short-text-as-data-report" class="level2"><h2 class="anchored" data-anchor-id="example-a-short-text-as-data-report">3 Example: A short text-as-data report</h2>
+<p>Let’s put everything together! We write a short report on the question we asked in Tutorial 8: <em>How negative are TV series descriptions?</em></p>
+<p>Create a new Quarto document as described in Section 2.2, delete the example content, and save it as <code>report_tvseries.qmd</code> in your project folder. Then, add the following parts step by step.</p>
+<section id="yaml-header" class="level3"><h3 class="anchored" data-anchor-id="yaml-header">3.1 YAML header</h3>
+<p>We start with the YAML header:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"How negative are TV series?"</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">subtitle</span><span class="kw">:</span><span class="at"> </span><span class="st">"A short text-as-data report"</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Your Name"</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span><span class="kw">:</span><span class="at"> today</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">warning</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">message</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Most of these settings you already know from Section 2.5. Two are new:</p>
+<ul>
+<li>
+<code>embed-resources: true</code>: By default, Quarto saves images and other files of your HTML document in an additional folder (here: <code>report_tvseries_files</code>). If you only sent the HTML file to someone, the images would be missing. With <code>embed-resources: true</code>, everything is saved <strong>in one single HTML file</strong>, which you can, e.g., upload to Moodle or send via email (<a href="https://lmu-osc.github.io/introduction-to-Quarto/">Pargent et al., 2024</a>).</li>
+<li>
+<code>execute</code>: We hide warnings and messages in all chunks, e.g., the messages R shows when loading the <code>tidyverse</code>.</li>
+</ul></section><section id="introduction-and-loading-data" class="level3"><h3 class="anchored" data-anchor-id="introduction-and-loading-data">3.2 Introduction and loading data</h3>
+<p>Next, we write a short introduction and add our first code chunk, in which we load our packages and read in our data:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>TV series often deal with crime, conflict, and drama. But how negatively</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>are they described? In this report, we analyze descriptions of the most</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>popular TV series on IMDb with a dictionary approach.</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data and preprocessing</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(quanteda)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(quanteda.textplots)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read.csv2</span>(<span class="st">"data/data_tvseries.csv"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>Our data contains <span class="in">`r nrow(data)`</span> TV series. For each series, we analyze its</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>short description. We preprocess the descriptions as in Tutorial 8: We remove</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>punctuation, numbers, and symbols and lowercase all features. We do *not*</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>remove stopwords or use stemming.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Note the inline code <code>`r nrow(data)`</code>: It reports the number of TV series in our data.</p>
+</section><section id="preprocessing" class="level3"><h3 class="anchored" data-anchor-id="preprocessing">3.3 Preprocessing</h3>
+<p>We preprocess the descriptions as in Tutorial 8:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: preprocessing</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>tokens_tv <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">corpus</span>(<span class="at">text_field =</span> <span class="st">"Description"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tokens</span>(<span class="at">remove_punct =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">remove_numbers =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">remove_symbols =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tokens_tolower</span>()</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section><section id="a-word-cloud" class="level3"><h3 class="anchored" data-anchor-id="a-word-cloud">3.4 A word cloud</h3>
+<p>To get a first impression of our data, we add a word cloud of the most frequent features (see Tutorial 5). For the word cloud, we remove stopwords; otherwise, it would mainly show features such as “the” or “and”.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">### Most frequent features</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>To get a first impression of our data, @fig-wordcloud shows the 75 most</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>frequent features (after removing stopwords).</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-wordcloud</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The 75 most frequent features in TV series descriptions"</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>tokens_tv <span class="sc">|&gt;</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tokens_remove</span>(<span class="fu">stopwords</span>(<span class="st">"english"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dfm</span>() <span class="sc">|&gt;</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">textplot_wordcloud</span>(<span class="at">max_words =</span> <span class="dv">75</span>,</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>                     <span class="at">color =</span> <span class="fu">c</span>(<span class="st">"grey60"</span>, <span class="st">"#C76B6C"</span>, <span class="st">"#9E2A2B"</span>))</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Two things are new here:</p>
+<ul>
+<li>
+<strong>Figure captions</strong>: With <code>fig-cap</code>, the word cloud gets a caption.</li>
+<li>
+<strong>Cross-references</strong>: If a chunk label starts with <code>fig-</code>, Quarto numbers the figure automatically (“Figure 1”). In the text, we can then refer to it with <code>@fig-wordcloud</code>. Quarto turns this into a link to the figure. If you add another figure before it, the numbering updates automatically. Important: The prefix <code>fig-</code> is <em>required</em>. With a label such as <code>wordcloud</code>, <code>@wordcloud</code> does not work (<a href="https://lmu-osc.github.io/introduction-to-Quarto/">Pargent et al., 2024</a>; <a href="https://charlotte.quarto.pub/cascadia/">C. Wickham, 2024</a>).</li>
+</ul></section><section id="dictionary-analysis" class="level3"><h3 class="anchored" data-anchor-id="dictionary-analysis">3.5 Dictionary analysis</h3>
+<p>Now, we classify each description as negative, neutral, or positive with the Lexicoder Sentiment Dictionary (see Tutorial 8). We save the share of negative descriptions as an object called <code>share_negative</code>, so that we can report it in our text with inline code:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">### Sentiment of TV series descriptions</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>We use the Lexicoder Sentiment Dictionary (Young &amp; Soroka, 2012) to classify</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>each description as negative, neutral, or positive, depending on whether</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>negative or positive features dominate.</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: sentiment</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>sentiment_tv <span class="ot">&lt;-</span> tokens_tv <span class="sc">|&gt;</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dfm</span>() <span class="sc">|&gt;</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dfm_weight</span>(<span class="at">scheme =</span> <span class="st">"prop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dfm_lookup</span>(<span class="at">dictionary =</span> data_dictionary_LSD2015[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]) <span class="sc">|&gt;</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">convert</span>(<span class="at">to =</span> <span class="st">"data.frame"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_cols</span>(data) <span class="sc">|&gt;</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sentiment =</span> <span class="fu">case_when</span>(</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    positive <span class="sc">&gt;</span> negative <span class="sc">~</span> <span class="st">"positive"</span>,</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    negative <span class="sc">&gt;</span> positive <span class="sc">~</span> <span class="st">"negative"</span>,</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> <span class="st">"neutral"</span>))</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>share_negative <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(sentiment_tv<span class="sc">$</span>sentiment <span class="sc">==</span> <span class="st">"negative"</span>) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>@tbl-sentiment shows the results: <span class="in">`r share_negative`</span>% of all TV series</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>descriptions are negative.</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-sentiment</span></span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Sentiment of TV series descriptions"</span></span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>sentiment_tv <span class="sc">|&gt;</span></span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(sentiment) <span class="sc">|&gt;</span></span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">share =</span> <span class="fu">round</span>(n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Sentiment"</span>, <span class="st">"Number of series"</span>, <span class="st">"Share (%)"</span>))</span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Again, two things are new:</p>
+<ul>
+<li>
+<strong>Nice tables</strong>: In the console, R prints tables as plain text. <code><a href="https://rdrr.io/pkg/knitr/man/kable.html">knitr::kable()</a></code> turns a data frame into a nicely formatted table in your document. With <code>col.names</code>, we rename the columns.</li>
+<li>
+<strong>Table captions and cross-references</strong>: These work just like for figures, but with the prefix <code>tbl-</code> (for the label and the reference) and the option <code>tbl-cap</code>.</li>
+</ul></section><section id="conclusion" class="level3"><h3 class="anchored" data-anchor-id="conclusion">3.6 Conclusion</h3>
+<p>Finally, we add a short conclusion:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conclusion</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>According to the dictionary, almost half of all TV series descriptions are</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>negative. However, we have not yet validated our dictionary (see Tutorial 9).</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>For example, it classifies the description of "Dexter", a series about a</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>serial killer, as positive.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>📄 The complete Quarto document
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Here is the complete document. You can copy it with the button in the top right corner of the code block.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "How negative are TV series?"</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "A short text-as-data report"</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> today</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co">    toc: true</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co">    embed-resources: true</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co">  message: false</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>TV series often deal with crime, conflict, and drama. But how negatively</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>are they described? In this report, we analyze descriptions of the most</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>popular TV series on IMDb with a dictionary approach.</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data and preprocessing</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(quanteda)</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(quanteda.textplots)</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read.csv2</span>(<span class="st">"data/data_tvseries.csv"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)</span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>Our data contains <span class="in">`r nrow(data)`</span> TV series. For each series, we analyze its</span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>short description. We preprocess the descriptions as in Tutorial 8: We remove</span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>punctuation, numbers, and symbols and lowercase all features. We do *not*</span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>remove stopwords or use stemming.</span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: preprocessing</span></span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>tokens_tv <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">corpus</span>(<span class="at">text_field =</span> <span class="st">"Description"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tokens</span>(<span class="at">remove_punct =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>         <span class="at">remove_numbers =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>         <span class="at">remove_symbols =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tokens_tolower</span>()</span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results</span></span>
+<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a><span class="fu">### Most frequent features</span></span>
+<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a>To get a first impression of our data, @fig-wordcloud shows the 75 most</span>
+<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>frequent features (after removing stopwords).</span>
+<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-wordcloud</span></span>
+<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The 75 most frequent features in TV series descriptions"</span></span>
+<span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb14-61"><a href="#cb14-61" aria-hidden="true" tabindex="-1"></a>tokens_tv <span class="sc">|&gt;</span></span>
+<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tokens_remove</span>(<span class="fu">stopwords</span>(<span class="st">"english"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb14-63"><a href="#cb14-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dfm</span>() <span class="sc">|&gt;</span></span>
+<span id="cb14-64"><a href="#cb14-64" aria-hidden="true" tabindex="-1"></a>  <span class="fu">textplot_wordcloud</span>(<span class="at">max_words =</span> <span class="dv">75</span>,</span>
+<span id="cb14-65"><a href="#cb14-65" aria-hidden="true" tabindex="-1"></a>                     <span class="at">color =</span> <span class="fu">c</span>(<span class="st">"grey60"</span>, <span class="st">"#C76B6C"</span>, <span class="st">"#9E2A2B"</span>))</span>
+<span id="cb14-66"><a href="#cb14-66" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-67"><a href="#cb14-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-68"><a href="#cb14-68" aria-hidden="true" tabindex="-1"></a><span class="fu">### Sentiment of TV series descriptions</span></span>
+<span id="cb14-69"><a href="#cb14-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-70"><a href="#cb14-70" aria-hidden="true" tabindex="-1"></a>We use the Lexicoder Sentiment Dictionary (Young &amp; Soroka, 2012) to classify</span>
+<span id="cb14-71"><a href="#cb14-71" aria-hidden="true" tabindex="-1"></a>each description as negative, neutral, or positive, depending on whether</span>
+<span id="cb14-72"><a href="#cb14-72" aria-hidden="true" tabindex="-1"></a>negative or positive features dominate.</span>
+<span id="cb14-73"><a href="#cb14-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-74"><a href="#cb14-74" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-75"><a href="#cb14-75" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: sentiment</span></span>
+<span id="cb14-76"><a href="#cb14-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-77"><a href="#cb14-77" aria-hidden="true" tabindex="-1"></a>sentiment_tv <span class="ot">&lt;-</span> tokens_tv <span class="sc">|&gt;</span></span>
+<span id="cb14-78"><a href="#cb14-78" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dfm</span>() <span class="sc">|&gt;</span></span>
+<span id="cb14-79"><a href="#cb14-79" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dfm_weight</span>(<span class="at">scheme =</span> <span class="st">"prop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-80"><a href="#cb14-80" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dfm_lookup</span>(<span class="at">dictionary =</span> data_dictionary_LSD2015[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]) <span class="sc">|&gt;</span></span>
+<span id="cb14-81"><a href="#cb14-81" aria-hidden="true" tabindex="-1"></a>  <span class="fu">convert</span>(<span class="at">to =</span> <span class="st">"data.frame"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-82"><a href="#cb14-82" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_cols</span>(data) <span class="sc">|&gt;</span></span>
+<span id="cb14-83"><a href="#cb14-83" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sentiment =</span> <span class="fu">case_when</span>(</span>
+<span id="cb14-84"><a href="#cb14-84" aria-hidden="true" tabindex="-1"></a>    positive <span class="sc">&gt;</span> negative <span class="sc">~</span> <span class="st">"positive"</span>,</span>
+<span id="cb14-85"><a href="#cb14-85" aria-hidden="true" tabindex="-1"></a>    negative <span class="sc">&gt;</span> positive <span class="sc">~</span> <span class="st">"negative"</span>,</span>
+<span id="cb14-86"><a href="#cb14-86" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> <span class="st">"neutral"</span>))</span>
+<span id="cb14-87"><a href="#cb14-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-88"><a href="#cb14-88" aria-hidden="true" tabindex="-1"></a>share_negative <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span>(sentiment_tv<span class="sc">$</span>sentiment <span class="sc">==</span> <span class="st">"negative"</span>) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb14-89"><a href="#cb14-89" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-90"><a href="#cb14-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-91"><a href="#cb14-91" aria-hidden="true" tabindex="-1"></a>@tbl-sentiment shows the results: <span class="in">`r share_negative`</span>% of all TV series</span>
+<span id="cb14-92"><a href="#cb14-92" aria-hidden="true" tabindex="-1"></a>descriptions are negative.</span>
+<span id="cb14-93"><a href="#cb14-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-94"><a href="#cb14-94" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-95"><a href="#cb14-95" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-sentiment</span></span>
+<span id="cb14-96"><a href="#cb14-96" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Sentiment of TV series descriptions"</span></span>
+<span id="cb14-97"><a href="#cb14-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-98"><a href="#cb14-98" aria-hidden="true" tabindex="-1"></a>sentiment_tv <span class="sc">|&gt;</span></span>
+<span id="cb14-99"><a href="#cb14-99" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(sentiment) <span class="sc">|&gt;</span></span>
+<span id="cb14-100"><a href="#cb14-100" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">share =</span> <span class="fu">round</span>(n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb14-101"><a href="#cb14-101" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Sentiment"</span>, <span class="st">"Number of series"</span>, <span class="st">"Share (%)"</span>))</span>
+<span id="cb14-102"><a href="#cb14-102" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-103"><a href="#cb14-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-104"><a href="#cb14-104" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conclusion</span></span>
+<span id="cb14-105"><a href="#cb14-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-106"><a href="#cb14-106" aria-hidden="true" tabindex="-1"></a>According to the dictionary, almost half of all TV series descriptions are</span>
+<span id="cb14-107"><a href="#cb14-107" aria-hidden="true" tabindex="-1"></a>negative. However, we have not yet validated our dictionary (see Tutorial 9).</span>
+<span id="cb14-108"><a href="#cb14-108" aria-hidden="true" tabindex="-1"></a>For example, it classifies the description of "Dexter", a series about a</span>
+<span id="cb14-109"><a href="#cb14-109" aria-hidden="true" tabindex="-1"></a>serial killer, as positive.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section><section id="rendering-the-report" class="level3"><h3 class="anchored" data-anchor-id="rendering-the-report">3.7 Rendering the report</h3>
+<p>Now, click on <strong>Render</strong> (or use <code>Ctrl + Shift + K</code>, Mac: <code>Cmd + Shift + K</code>). After a few seconds, your report opens. This is what the beginning of the report looks like:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="files/images/11_report_top.png" class="img-fluid figure-img" alt="Screenshot of the rendered HTML report with the title 'How negative are TV series?', author, date, a table of contents on the right, the introduction, a code chunk loading packages and data, and the sentence 'Our data contains 900 TV series.'"></p>
+<figcaption>The rendered HTML report: title, author, date, table of contents, text, and code</figcaption></figure>
+</div>
+<p>Compare the rendered report with your <code>.qmd</code> file:</p>
+<ul>
+<li>The YAML header turned into a nicely formatted <strong>title</strong>, <strong>author</strong>, and <strong>date</strong> and a <strong>table of contents</strong> on the right.</li>
+<li>The inline code <code>`r nrow(data)`</code> turned into the number <strong>900</strong>.</li>
+</ul>
+<p>And this is what the results of the dictionary analysis look like:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="files/images/11_report_results.png" class="img-fluid figure-img" alt="Screenshot of the rendered HTML report showing the code of the dictionary analysis, the sentence 'Table 1 shows the results: 45.1% of all TV series descriptions are negative.', and Table 1 with the number and share of negative, neutral, and positive series"></p>
+<figcaption>The rendered HTML report: results of the dictionary analysis</figcaption></figure>
+</div>
+<ul>
+<li>
+<code>@tbl-sentiment</code> turned into a link called <strong>Table 1</strong>.</li>
+<li>The inline code <code>`r share_negative`</code> turned into <strong>45.1</strong>.</li>
+<li>
+<code><a href="https://rdrr.io/pkg/knitr/man/kable.html">knitr::kable()</a></code> turned our results into a formatted <strong>table</strong> with a caption.</li>
+</ul>
+<p>You find the file <code>report_tvseries.html</code> in your project folder. Open it in your web browser, e.g., by double-clicking it. Done! 🎉</p>
+</section></section><section id="take-aways" class="level2"><h2 class="anchored" data-anchor-id="take-aways">💡 Take-Aways</h2>
+<ul>
+<li>
+<strong>Quarto</strong>: combines text, code, and results in one document (<code>.qmd</code>), which you can render into many formats, e.g., HTML, PDF, Word, or slides</li>
+<li>
+<strong>YAML header</strong>: settings for the whole document, e.g., <code>title</code>, <code>author</code>, <code>format</code>, <code>toc</code>, <code>embed-resources</code>
+</li>
+<li>
+<strong>Markdown</strong>: formatting text, e.g., <code>## Heading</code>, <code>**bold**</code>, <code>*italic*</code>
+</li>
+<li>
+<strong>code chunks</strong>: <code>```{r}</code>, with chunk options such as <code>#| echo: false</code> or <code>#| fig-cap</code>
+</li>
+<li>
+<strong>inline code</strong>: reporting results within sentences, e.g., <code>`r nrow(data)`</code>
+</li>
+<li>
+<strong>cross-references</strong>: chunk labels starting with <code>fig-</code> or <code>tbl-</code>, referred to with <code>@fig-...</code> or <code>@tbl-...</code>
+</li>
+<li>
+<strong>rendering</strong>: Render button or <code>Ctrl + Shift + K</code> (Mac: <code>Cmd + Shift + K</code>). Rendering starts in an empty R session, so load all packages and data within the document. Render early and often!</li>
+</ul></section><section id="smart-hacks" class="level2"><h2 class="anchored" data-anchor-id="smart-hacks">🤓 Smart Hacks</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Smart Hack 1: Folding code
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Readers of a report are often more interested in the results than in the code. Instead of hiding all code with <code>echo: false</code>, you can <strong>fold</strong> it: The code is hidden, but readers can show it with a click.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-fold</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This way, your report stays readable <em>and</em> transparent (<a href="https://charlotte.quarto.pub/cascadia/">C. Wickham, 2024</a>).</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Smart Hack 2: One document, several formats
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>You can create several formats from the same document. Simply list them in the YAML header:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">docx</span><span class="kw">:</span><span class="at"> default</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Next to the Render button, a small arrow appears: Click on it to choose which format to render. You can also render all formats at once in the console (you need the <code>quarto</code> R package for this):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># install.packages("quarto")</span></span>
+<span><span class="fu">quarto</span><span class="fu">::</span><span class="fu"><a href="https://quarto-dev.github.io/quarto-r/reference/quarto_render.html">quarto_render</a></span><span class="op">(</span><span class="st">"report_tvseries.qmd"</span>, output_format <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>For PDF documents, you additionally need a LaTeX installation. The easiest option is to type <code>quarto install tinytex</code> into the <em>Terminal</em> tab of RStudio (not the console!) (<a href="https://lmu-osc.github.io/introduction-to-Quarto/">Pargent et al., 2024</a>).</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Smart Hack 3: Changing the look of your report
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Quarto offers 25 themes for HTML documents. This compendium, for example, uses the theme <code>cosmo</code>. Try out other themes, e.g., <code>flatly</code>, <code>journal</code>, or <code>darkly</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span><span class="at"> flatly</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You find all themes in the <a href="https://quarto.org/docs/output-formats/html-themes.html">Quarto documentation</a>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Smart Hack 4: Callout boxes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>You have seen many colored boxes in this compendium, e.g., the warnings and tips. These are <strong>callout boxes</strong>, and you can use them in your own reports, too (<a href="https://charlotte.quarto.pub/cascadia/">C. Wickham, 2024</a>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">## Not validated yet</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>We have not yet validated our dictionary.</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>There are five types of callout boxes: <code>callout-note</code>, <code>callout-tip</code>, <code>callout-warning</code>, <code>callout-caution</code>, and <code>callout-important</code>. With <code>collapse="true"</code> (e.g., <code>{.callout-tip collapse="true"}</code>), the box is folded and readers can open it with a click, just like this Smart Hack.</p>
+</div>
+</div>
+</div>
+</section><section id="more-tutorials-on-this" class="level2"><h2 class="anchored" data-anchor-id="more-tutorials-on-this">📚 More tutorials on this</h2>
+<p>You still have questions? The following tutorials &amp; papers can help you with that:</p>
+<ul>
+<li><a href="https://quarto.org/docs/get-started/hello/rstudio.html">Tutorial: Hello, Quarto by Posit</a></li>
+<li><a href="https://quarto.org/docs/guide/">Quarto Guide by Posit</a></li>
+<li><a href="https://r4ds.hadley.nz/quarto.html">R for Data Science by Wickham et al., Chapter “Quarto”</a></li>
+<li>
+<a href="https://quarto.org/docs/faq/">Quarto FAQ by Posit</a>, if you run into problems</li>
+<li>Pargent, F., Kohrt, F., &amp; Sckopke, P. (2024). <em>Introduction to Quarto</em> [Self-paced tutorial]. LMU Open Science Center. <a href="https://lmu-osc.github.io/introduction-to-Quarto/" class="uri">https://lmu-osc.github.io/introduction-to-Quarto/</a>
+</li>
+<li>Wickham, C. (2024). <em>Intro to Quarto</em> [Workshop materials, Cascadia R Conf; adapted from the “From R Markdown to Quarto” workshop by M. Çetinkaya-Rundel and A. Bray]. <a href="https://charlotte.quarto.pub/cascadia/" class="uri">https://charlotte.quarto.pub/cascadia/</a>
+</li>
+<li>Knuth, D. E. (1984). Literate programming. <em>The Computer Journal, 27</em>(2), 97-111. <a href="https://doi.org/10.1093/comjnl/27.2.97" class="uri">https://doi.org/10.1093/comjnl/27.2.97</a>
+</li>
+</ul>
+
+
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/media-methods\.github\.io\/text-as-data\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
+      <a href="./10-coding-with-ai.html" class="pagination-link" aria-label="10 Coding with AI">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">10 Coding with AI</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./80-appendix.html" class="pagination-link" aria-label="Appendix">
+        <span class="nav-page-text">Appendix</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>University of Klagenfurt | Built with <a href="https://quarto.org/">Quarto</a> | <a href="./imprint.html">Imprint</a> | Shared under the <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC license</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+</body></html>
