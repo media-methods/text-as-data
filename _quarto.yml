@@ -45,6 +45,7 @@ book:
       chapters:
        - 10-coding-with-ai.qmd
        - 11-quarto.qmd
+       - 12-dashboards.qmd
 
 
     - part: 80-appendix.qmd
