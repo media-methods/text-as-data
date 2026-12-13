@@ -1,0 +1,522 @@
+---
+title: "12 Creating dashboards with Quarto"
+---
+
+::: callout-note
+## 🎯 Learning goals
+
+After working through Tutorial 12, you'll be able to...
+
+- Explain what a Quarto dashboard is
+- Create an interactive Quarto dashboard
+:::
+
+## 1 What is a Quarto dashboard?
+
+In Tutorial 11, we wrote a **report**: a document that readers read from top to bottom, like a short paper. Reports are great for explaining *how* you analyzed your data and *what* you found.
+
+Sometimes, however, readers do not want to read a full text. They want to get an **overview** of results at a glance and explore them on their own. This is where **interactive** **dashboards** come in.
+
+The good news: You already know almost everything you need to create dashboards from Tutorial 11! A Quarto dashboard is a normal Quarto document (`.qmd`) with three building blocks: a YAML header, text formatted with Markdown, and code chunks.
+
+Want to see what dashboards can look like? Here are some examples from the [Quarto Gallery](https://quarto.org/docs/gallery/#dashboards). Click on a dashboard there to explore it, or on the `</>` icon to see its code.
+
+![Examples of Quarto dashboards (Source: [Quarto Gallery](https://quarto.org/docs/gallery/#dashboards))](files/images/12_dashboard_examples.png){fig-alt="Screenshot of six example dashboards from the Quarto Gallery: Stock Explorer, Gapminder, Customer Churn, NFL Injuries, Housing Market at a Glance, and Restaurant Inspections. Most of them combine colored value boxes with key numbers, interactive plots such as line charts, scatter plots, or maps, and tables, arranged in rows and columns."}
+
+To make our dashboard interactive, we need two new packages: `plotly` (for interactive plots) and `DT` (for interactive tables).
+
+```{r install, eval=FALSE, echo=TRUE}
+# install (only once)
+install.packages(c("plotly", "DT"))
+```
+
+## 2 The building blocks of a dashboard
+
+### 2.1 The YAML header
+
+A dashboard starts with a YAML header, just like a report. The only difference is the format:
+
+``` yaml
+---
+title: "How negative are TV series?"
+author: "Your Name"
+format:
+  dashboard:
+    embed-resources: true
+---
+```
+
+The title and author appear in the navigation bar at the top of the dashboard. With `embed-resources: true`, everything is saved in **one single HTML file** that you can, e.g., upload to Moodle or send via email (see Tutorial 11, Section 3.1).
+
+### 2.2 The layout: pages, rows, and columns
+
+In a report, Markdown headings structure your *text*. In a dashboard, headings structure the *screen*: they create pages, rows, and columns.
+
+![How headings create the layout of a dashboard](files/images/12_dashboard_layout.png){fig-alt="Schematic of a dashboard. At the top is a navigation bar with the pages Overview and Data, created by the level 1 headings '# Overview' and '# Data'. Below, a first row ('## Row {height=20%}') contains three value boxes. A second row ('## Row {height=80%}') contains two columns: a column with 70% width ('### Column {width=70%}') with a card for an interactive plot, and a column with 30% width ('### Column {width=30%}') with a text card."}
+
+| Heading | What it creates |
+|------------------------------------|------------------------------------|
+| `# Overview` | a **page**: Each level 1 heading creates a new page. Its name appears in the navigation bar at the top. |
+| `## Row` | a **row**: Each level 2 heading creates a new row within a page. |
+| `### Column` | a **column**: Each level 3 heading creates a new column within a row. |
+
+With `{height=...}` and `{width=...}`, you decide how much space a row or column gets, e.g., `## Row {height=20%}` or `### Column {width=70%}`. If you leave them out, Quarto splits the space equally.
+
+The text of row and column headings (e.g., "Row" or "Column") does not appear in the dashboard, so you can also write `## My first row`. This helps you to keep track of your layout.
+
+### 2.3 Cards
+
+Within rows and columns, content is shown in **cards**: boxes with an optional title. Every code chunk that produces output (e.g., a plot or a table) automatically becomes a card. You give it a title with the chunk option `title`:
+
+```` markdown
+```{{r}}
+#| title: "Share of negative words over time"
+
+ggplot(...)
+```
+````
+
+If two code chunks are in the same row, Quarto puts their cards next to each other.
+
+You can also create cards that contain **text**. To do so, wrap your text in `::: {.card}` and `:::`:
+
+``` markdown
+::: {.card title="How to read this dashboard"}
+Each point shows the average share of negative words ...
+:::
+```
+
+::: callout-warning
+## ⚠️ Hide your setup chunk!
+
+Since every code chunk with output becomes a card, the chunk in which you load packages and data would also appear as a card. To avoid this, give it the chunk option `#| include: false` (see Tutorial 11, Section 2.7). The code is run, but neither code nor results are shown.
+
+By the way: In dashboards, Quarto hides the code of all chunks by default. Readers only see the results.
+:::
+
+### 2.4 Value boxes
+
+**Value boxes** show a single key number in a big, colored box, e.g., the number of TV series in our data. To create a value box, give a code chunk the option `#| content: valuebox` and return a `list()` with three elements ([Posit, n.d.-b](https://quarto.org/docs/dashboards/data-display.html)):
+
+```` markdown
+```{{r}}
+#| content: valuebox
+#| title: "TV series"
+
+list(
+  icon = "tv",
+  color = "primary",
+  value = nrow(sentiment_tv)
+)
+```
+````
+
+| Element | What it does |
+|------------------------------------|------------------------------------|
+| `icon` | an icon, e.g., `"tv"`, `"emoji-frown"`, or `"calendar"`. You find all available icons on the [Bootstrap Icons](https://icons.getbootstrap.com/) website. |
+| `color` | the color of the box, e.g., `"primary"` (blue), `"success"` (green), `"warning"` (yellow), `"danger"` (red), or `"secondary"` (gray) |
+| `value` | the number to show. Since it is calculated with R code, it updates automatically when your data changes. |
+
+### 2.5 Interactive plots and tables
+
+A dashboard becomes really useful if readers can **explore** the results themselves. We use two packages for this:
+
+- **`plotly`**: The function `ggplotly()` turns a normal `ggplot()` into an interactive plot. Readers can hover over points to see exact values, zoom in, and download the plot as an image.
+- **`DT`**: The function `datatable()` turns a data frame into an interactive table. Readers can search, sort, and filter it.
+
+Both work without any additional software: The interactive elements are saved directly in the HTML file and run in the reader's web browser.
+
+## 3 Example: How negative are TV series over time?
+
+Let's create our own dashboard! In Tutorial 11, we found that almost half of all TV series descriptions are negative. Now, we ask: *Has the share of negative words in TV series descriptions changed over time?*
+
+Before we start coding, let's look at what we want to build. This is the first page of our final dashboard:
+
+![Page 1 of the dashboard: value boxes, interactive plot, and text card](files/images/12_dashboard_overview.png){fig-alt="Screenshot of the dashboard page Overview. At the top are three value boxes: 888 TV series (blue), 6.5% negative words on average (red), and 45.0% negative descriptions (yellow). Below, a line chart shows the share of negative words by year first aired from 1987 to 2024, mostly between 4% and 8%. A hover box for 2013 shows 7.4% negative words and 39 series. On the right, a text card explains how to read the dashboard."}
+
+The dashboard answers our question from top to bottom:
+
+1.  **Key numbers** (value boxes): How many TV series do we analyze? How many of the words in their descriptions are negative, on average? And how many descriptions are negative overall?
+2.  **Trend over time** (interactive plot): How has the share of negative words changed, depending on the year in which a series first aired? Readers can hover over each point to see the exact value and the number of series, and zoom into specific time periods.
+3.  **Explanation** (text card): How should readers interpret the plot?
+
+A second page, **Data**, contains an interactive table with all TV series, so that readers can look up individual series.
+
+To build this dashboard, we prepare our data (Section 3.1), add the value boxes (Section 3.2), the plot and the text card (Section 3.3), and the table (Section 3.4). Finally, we render the dashboard (Section 3.5).
+
+Create a new Quarto document, save it as `dashboard_tvseries.qmd` at the top level of your project folder (see Tutorial 11, Section 2.2), and add the following parts step by step.
+
+### 3.1 YAML header and setup
+
+We start with the YAML header and a setup chunk, in which we load our packages and data and run the dictionary analysis from Tutorial 11:
+
+```` markdown
+---
+title: "How negative are TV series?"
+author: "Your Name"
+format:
+  dashboard:
+    embed-resources: true
+---
+
+```{{r}}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(quanteda)
+library(plotly)
+library(DT)
+
+data <- read.csv2("data/data_tvseries.csv", encoding = "UTF-8")
+
+sentiment_tv <- data |>
+  corpus(text_field = "Description") |>
+  tokens(remove_punct = TRUE,
+         remove_numbers = TRUE,
+         remove_symbols = TRUE) |>
+  tokens_tolower() |>
+  dfm() |>
+  dfm_weight(scheme = "prop") |>
+  dfm_lookup(dictionary = data_dictionary_LSD2015[1:2]) |>
+  convert(to = "data.frame") |>
+  bind_cols(data) |>
+  mutate(start_year = as.numeric(str_extract(Year, "^[0-9]{4}")),
+         negative = round(negative * 100, 1),
+         positive = round(positive * 100, 1)) |>
+  filter(!is.na(start_year))
+
+sentiment_year <- sentiment_tv |>
+  group_by(start_year) |>
+  summarise(n_series = n(),
+            negative = round(mean(negative), 1)) |>
+  filter(n_series >= 5)
+```
+````
+
+Most of this code you know from Tutorials 8 and 11. Three steps are new:
+
+- **Measuring time**: Our data does not contain a date for each description. But the variable `Year` tells us when a series ran, e.g., `"2011–2019"` for *Game of Thrones*. With `str_extract(Year, "^[0-9]{4}")`, we extract the first four digits, i.e., the year in which a series **first aired** (see Tutorial 2 for regular expressions). Twelve series have no year (`"N/A"`), so we remove them with `filter(!is.na(start_year))`.
+- **Percentages**: We multiply the share of negative and positive words by 100 to get percentages, which are easier to read in a dashboard.
+- **Aggregating by year**: With `group_by()` and `summarise()`, we calculate the average share of negative words for all series that first aired in the same year. We also count the number of series per year (`n_series`) and only keep years with at least five series, since averages based on one or two series can be extreme by chance.
+
+### 3.2 Page 1: Value boxes
+
+Next, we create our first page, "Overview". Its first row contains three value boxes: the number of TV series, the average share of negative words, and the share of negative descriptions (i.e., descriptions with more negative than positive words, as in Tutorial 11).
+
+```` markdown
+# Overview
+
+## Row {height=20%}
+
+```{{r}}
+#| content: valuebox
+#| title: "TV series"
+
+list(
+  icon = "tv",
+  color = "primary",
+  value = nrow(sentiment_tv)
+)
+```
+
+```{{r}}
+#| content: valuebox
+#| title: "Negative words (average)"
+
+list(
+  icon = "emoji-frown",
+  color = "danger",
+  value = sprintf("%.1f%%", mean(sentiment_tv$negative))
+)
+```
+
+```{{r}}
+#| content: valuebox
+#| title: "Negative descriptions"
+
+list(
+  icon = "hand-thumbs-down",
+  color = "warning",
+  value = sprintf("%.1f%%", mean(sentiment_tv$negative > sentiment_tv$positive) * 100)
+)
+```
+````
+
+With `sprintf("%.1f%%", ...)`, we round the value to one decimal place (`%.1f`) and add a percent sign (`%%`).
+
+### 3.3 Page 1: Interactive plot and text
+
+The second row contains two columns: a large column with our interactive plot (70% of the width) and a small column with a text card that explains the plot (30% of the width).
+
+```` markdown
+## Row {height=80%}
+
+### Column {width=70%}
+
+```{{r}}
+#| title: "Share of negative words in TV series descriptions, by year first aired"
+
+plot_year <- ggplot(sentiment_year, aes(x = start_year, y = negative)) +
+  geom_line(color = "grey60") +
+  geom_point(aes(text = paste0("Year: ", start_year,
+                               "<br>Negative words: ", negative, "%",
+                               "<br>Number of series: ", n_series)),
+             color = "#9E2A2B", size = 2) +
+  scale_y_continuous(limits = c(0, NA)) +
+  labs(x = "Year first aired", y = "Negative words (%)") +
+  theme_minimal()
+
+ggplotly(plot_year, tooltip = "text")
+```
+
+### Column {width=30%}
+
+::: {.card title="How to read this dashboard"}
+Each point shows the average share of negative words in the descriptions
+of all TV series that **first aired** in that year, based on the Lexicoder
+Sentiment Dictionary.
+
+- **Hover** over a point to see the exact value and the number of series.
+- **Drag** to zoom into a time period. **Double-click** to zoom out again.
+
+Years with fewer than 5 series are not shown, since their values can be
+extreme by chance.
+:::
+````
+
+The plot is a normal `ggplot()` (see Tutorial 5), with two additions:
+
+- **`text`**: In `geom_point()`, we define a new aesthetic called `text`. It contains the information readers see when they hover over a point: the year, the share of negative words, and the number of series. `<br>` creates a line break.
+- **`ggplotly()`**: This function turns our `ggplot()` into an interactive plot. With `tooltip = "text"`, the hover box only shows our `text` aesthetic.
+
+### 3.4 Page 2: Interactive table
+
+Our second page, "Data", contains an interactive table with all TV series, so that readers can look up individual series.
+
+```` markdown
+# Data
+
+```{{r}}
+#| title: "All TV series: search, sort, and filter"
+
+sentiment_tv |>
+  select(Title, start_year, negative, positive) |>
+  datatable(colnames = c("TV series", "First aired",
+                         "Negative words (%)", "Positive words (%)"),
+            rownames = FALSE,
+            filter = "top")
+```
+````
+
+With `datatable()`, the table gets a search field, and readers can sort each column by clicking on its name. With `filter = "top"`, a filter field appears above each column, e.g., to show only series that first aired between 2010 and 2015. With `colnames`, we rename the columns, and `rownames = FALSE` hides the row numbers.
+
+::: {.callout-note collapse="true" icon="false"}
+## 📄 The complete Quarto document
+
+Here is the complete document. You can copy it with the button in the top right corner of the code block.
+
+```` markdown
+---
+title: "How negative are TV series?"
+author: "Your Name"
+format:
+  dashboard:
+    embed-resources: true
+---
+
+```{{r}}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(quanteda)
+library(plotly)
+library(DT)
+
+data <- read.csv2("data/data_tvseries.csv", encoding = "UTF-8")
+
+sentiment_tv <- data |>
+  corpus(text_field = "Description") |>
+  tokens(remove_punct = TRUE,
+         remove_numbers = TRUE,
+         remove_symbols = TRUE) |>
+  tokens_tolower() |>
+  dfm() |>
+  dfm_weight(scheme = "prop") |>
+  dfm_lookup(dictionary = data_dictionary_LSD2015[1:2]) |>
+  convert(to = "data.frame") |>
+  bind_cols(data) |>
+  mutate(start_year = as.numeric(str_extract(Year, "^[0-9]{4}")),
+         negative = round(negative * 100, 1),
+         positive = round(positive * 100, 1)) |>
+  filter(!is.na(start_year))
+
+sentiment_year <- sentiment_tv |>
+  group_by(start_year) |>
+  summarise(n_series = n(),
+            negative = round(mean(negative), 1)) |>
+  filter(n_series >= 5)
+```
+
+# Overview
+
+## Row {height=20%}
+
+```{{r}}
+#| content: valuebox
+#| title: "TV series"
+
+list(
+  icon = "tv",
+  color = "primary",
+  value = nrow(sentiment_tv)
+)
+```
+
+```{{r}}
+#| content: valuebox
+#| title: "Negative words (average)"
+
+list(
+  icon = "emoji-frown",
+  color = "danger",
+  value = sprintf("%.1f%%", mean(sentiment_tv$negative))
+)
+```
+
+```{{r}}
+#| content: valuebox
+#| title: "Negative descriptions"
+
+list(
+  icon = "hand-thumbs-down",
+  color = "warning",
+  value = sprintf("%.1f%%", mean(sentiment_tv$negative > sentiment_tv$positive) * 100)
+)
+```
+
+## Row {height=80%}
+
+### Column {width=70%}
+
+```{{r}}
+#| title: "Share of negative words in TV series descriptions, by year first aired"
+
+plot_year <- ggplot(sentiment_year, aes(x = start_year, y = negative)) +
+  geom_line(color = "grey60") +
+  geom_point(aes(text = paste0("Year: ", start_year,
+                               "<br>Negative words: ", negative, "%",
+                               "<br>Number of series: ", n_series)),
+             color = "#9E2A2B", size = 2) +
+  scale_y_continuous(limits = c(0, NA)) +
+  labs(x = "Year first aired", y = "Negative words (%)") +
+  theme_minimal()
+
+ggplotly(plot_year, tooltip = "text")
+```
+
+### Column {width=30%}
+
+::: {.card title="How to read this dashboard"}
+Each point shows the average share of negative words in the descriptions
+of all TV series that **first aired** in that year, based on the Lexicoder
+Sentiment Dictionary.
+
+- **Hover** over a point to see the exact value and the number of series.
+- **Drag** to zoom into a time period. **Double-click** to zoom out again.
+
+Years with fewer than 5 series are not shown, since their values can be
+extreme by chance.
+:::
+
+# Data
+
+```{{r}}
+#| title: "All TV series: search, sort, and filter"
+
+sentiment_tv |>
+  select(Title, start_year, negative, positive) |>
+  datatable(colnames = c("TV series", "First aired",
+                         "Negative words (%)", "Positive words (%)"),
+            rownames = FALSE,
+            filter = "top")
+```
+````
+:::
+
+### 3.5 Rendering and exploring the dashboard
+
+Now, click on **Render** (or use `Ctrl + Shift + K`, Mac: `Cmd + Shift + K`). Rendering a dashboard works exactly like rendering a report (see Tutorial 11, Section 2.9). The result is the file `dashboard_tvseries.html`. Its first page should look exactly like the dashboard at the beginning of Section 3. Click on **Data** in the navigation bar to see the second page with the interactive table:
+
+![Page 2 of the dashboard: interactive table](files/images/12_dashboard_data.png){fig-alt="Screenshot of the dashboard page Data. A table lists all 888 TV series with the columns TV series, First aired, Negative words (%), and Positive words (%). Above the table is a search field, and above each column a filter field. The first rows show Game of Thrones, Breaking Bad, Stranger Things, and Friends."}
+
+Try it out: Hover over the points, zoom into the years since 2000, and search for your favorite series on the second page!
+
+## 💡 Take-Aways
+
+- **Dashboards**: show the most important results at a glance, with little text and often with interactive elements
+- **YAML header**: `format: dashboard` instead of `format: html`
+- **layout**: `#` creates pages, `##` creates rows, and `###` creates columns. Their size is set with `{height=...}` and `{width=...}`.
+- **cards**: Every code chunk with output becomes a card, with a title set via `#| title`. Text cards are created with `::: {.card}`.
+- **setup chunk**: Hide it with `#| include: false`, otherwise it appears as a card.
+- **value boxes**: `#| content: valuebox` and a `list()` with `icon`, `color`, and `value`
+- **interactivity**: `ggplotly()` (package `plotly`) for interactive plots, `datatable()` (package `DT`) for interactive tables
+
+## 🤓 Smart Hacks
+
+::: {.callout-tip collapse="true"}
+## Smart Hack 1: Tabsets
+
+Too many plots for one page? With `{.tabset}`, cards in a row or column are shown as **tabs**: Readers see one card at a time and can switch between them by clicking on their titles ([Posit, n.d.-a](https://quarto.org/docs/dashboards/layout.html)).
+
+```` markdown
+## Row {.tabset}
+
+```{{r}}
+#| title: "Negative words"
+
+# plot of negative words
+```
+
+```{{r}}
+#| title: "Positive words"
+
+# plot of positive words
+```
+````
+:::
+
+::: {.callout-tip collapse="true"}
+## Smart Hack 2: Changing the look of your dashboard
+
+Just like reports, dashboards can use any of Quarto's themes (see Tutorial 11, Smart Hack 3):
+
+``` yaml
+format:
+  dashboard:
+    theme: flatly
+```
+
+You can also add a logo to the navigation bar with `logo: files/logo.png`.
+:::
+
+::: {.callout-tip collapse="true"}
+## Smart Hack 3: Dashboards with filters (Shiny)
+
+Our dashboard is **static**: All results are calculated once when you render it. Readers can explore them, but they cannot change the analysis, e.g., choose a different dictionary from a drop-down menu. For this, you need **Shiny**, an R package for interactive web applications. With `server: shiny` in the YAML header, your dashboard can react to inputs from readers ([Posit, n.d.-c](https://quarto.org/docs/dashboards/interactivity/shiny-r.html)).
+
+The downside: Shiny dashboards need a running R session in the background. You can no longer send them as a simple HTML file, but need a server to publish them, e.g., [shinyapps.io](https://www.shinyapps.io/) ([Posit, n.d.-d](https://quarto.org/docs/dashboards/deployment.html)). For most course projects, a static dashboard is enough.
+:::
+
+## 📚 More tutorials on this
+
+You still have questions? The following tutorials & papers can help you with that:
+
+- [Quarto Dashboards by Posit](https://quarto.org/docs/dashboards/)
+- Posit. (n.d.-a). *Dashboard layout*. <https://quarto.org/docs/dashboards/layout.html>
+- Posit. (n.d.-b). *Dashboard data display*. <https://quarto.org/docs/dashboards/data-display.html>
+- Posit. (n.d.-c). *Dashboards with Shiny for R*. <https://quarto.org/docs/dashboards/interactivity/shiny-r.html>
+- Posit. (n.d.-d). *Dashboard deployment*. <https://quarto.org/docs/dashboards/deployment.html>
+- [Interactive web-based data visualization with R, plotly, and shiny by Carson Sievert](https://plotly-r.com/)
+- [DT: An R interface to the DataTables library by Posit](https://rstudio.github.io/DT/)
