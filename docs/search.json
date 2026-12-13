@@ -1127,6 +1127,17 @@
     ]
   },
   {
+    "objectID": "11-quarto.html#test-your-knowledge",
+    "href": "11-quarto.html#test-your-knowledge",
+    "title": "11 Reporting results with Quarto",
+    "section": "📌 Test your knowledge",
+    "text": "📌 Test your knowledge\nIn Tutorial 6, you analyzed 5,000 news articles on climate change from India, the USA, and Germany. In the following tasks, you turn your solutions to Tasks 1 to 3 of Tutorial 6 into a short Quarto report, step by step. Each task extends the report from the previous task.\nMake sure that the data news_climate_change.RData is saved in your subfolder data (see Tutorial 6).\nImportant: If you are unsure about the solutions for Task I in R, check Tutorial 6. All solutions are online!\nTask 1 (Easy🔥)\nCreate a Quarto document called report_climate.qmd. The document should contain:\n\na YAML header with a title, your name, today’s date, and HTML as the output format\nThe sentence “This is my solution for Task I.”\n\nHint: Have a look at Sections 2.2 and 2.5. Remember to save your document at the top level of your project folder.\nTask 2 (Medium🔥🔥)\nExtend your report. You can use the existing code for creating these numbers from Tutorial 6.\n\nPresent the frequencies of the three terms from Tutorial 6 (climate change, climate crisis, global warming) as a formatted table with a caption (using knitr::kable()).\nAdd your bar chart from Task 2 of Tutorial 6 as a figure with a caption.\nReport the most frequent term and how often it occurs with inline code instead of typing the numbers by hand.\nHide warnings and messages in all code chunks.\n\nHint: Rendering starts in a new, empty R session (see Section 2.9). Your document therefore needs to load all packages, including quanteda.textstats, and read in the data itself. Have a look at Sections 3.4 and 3.5 on captions (remember the prefixes fig- and tbl-!). To report a result with inline code, save it as an object in a code chunk first.\nTask 3 (Hard🔥🔥🔥)\nFinish your report:\n\nAdd your analysis of how the use of the three terms developed over time (Task 3 of Tutorial 6) as a second figure with a caption.\nReport with inline code how many articles you excluded because no publication year between 2006 and 2018 could be extracted.\n\nFold the code, so that readers see the results first but can show the code with a click.\nRender your report as an HTML file and as a Word document from the same .qmd file.\n\nHint: Have a look at the Smart Hacks 1 and 2.\n\n\n\n\n\n\nImportant🤖 You may use AI for this task\n\n\n\nAs in Tutorial 6, you may use AI tools for this task. You remain responsible for your code: Make sure that you understand what each line does and check whether your report shows what you expect (see Tutorial 10).",
+    "crumbs": [
+      "Coding with AI and presenting results",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>11 Reporting results with Quarto</span>"
+    ]
+  },
+  {
     "objectID": "80-appendix.html",
     "href": "80-appendix.html",
     "title": "Appendix",

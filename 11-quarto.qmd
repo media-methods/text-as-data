@@ -695,3 +695,397 @@ You still have questions? The following tutorials & papers can help you with tha
 - Pargent, F., Kohrt, F., & Sckopke, P. (2024). *Introduction to Quarto* \[Self-paced tutorial\]. LMU Open Science Center. <https://lmu-osc.github.io/introduction-to-Quarto/>
 - Wickham, C. (2024). *Intro to Quarto* \[Workshop materials, Cascadia R Conf; adapted from the "From R Markdown to Quarto" workshop by M. Çetinkaya-Rundel and A. Bray\]. <https://charlotte.quarto.pub/cascadia/>
 - Knuth, D. E. (1984). Literate programming. *The Computer Journal, 27*(2), 97-111. <https://doi.org/10.1093/comjnl/27.2.97>
+
+## 📌 Test your knowledge
+
+In Tutorial 6, you analyzed 5,000 news articles on climate change from India, the USA, and Germany. In the following tasks, you turn your solutions to Tasks 1 to 3 of Tutorial 6 into a short Quarto report, step by step. Each task extends the report from the previous task.
+
+Make sure that the data `news_climate_change.RData` is saved in your subfolder `data` (see Tutorial 6).
+
+Important: If you are unsure about the solutions for Task I in R, check Tutorial 6. All solutions are online!
+
+### Task 1 (Easy🔥)
+
+Create a Quarto document called `report_climate.qmd`. The document should contain:
+
+- a YAML header with a title, your name, today's date, and HTML as the output format
+- The sentence "This is my solution for Task I."
+
+*Hint*: Have a look at Sections 2.2 and 2.5. Remember to save your document at the top level of your project folder.
+
+:::: {.content-hidden}
+::: {.callout-note collapse="true" icon="false"}
+## ✅ Solution
+
+````markdown
+---
+title: "How do news media describe climate change?"
+author: "Your Name"
+date: today
+format: html
+---
+
+This is my solution for Task I.
+````
+
+✔️ Check: Your rendered report should show the title, your name, today's date, and the sentence "This is my solution for Task I."
+:::
+::::
+
+### Task 2 (Medium🔥🔥)
+
+Extend your report. You can use the existing code for creating these numbers from Tutorial 6.
+
+- Present the frequencies of the three terms from Tutorial 6 (climate change, climate crisis, global warming) as a **formatted table with a caption** (using `knitr::kable()`).
+- Add your bar chart from Task 2 of Tutorial 6 as a **figure with a caption**.
+- Report the most frequent term and how often it occurs with **inline code** instead of typing the numbers by hand.
+- Hide warnings and messages in all code chunks.
+
+*Hint*: Rendering starts in a new, empty R session (see Section 2.9). Your document therefore needs to load all packages, including `quanteda.textstats`, and read in the data itself. Have a look at Sections 3.4 and 3.5 on captions (remember the prefixes `fig-` and `tbl-`!). To report a result with inline code, save it as an object in a code chunk first.
+
+:::: {.content-hidden}
+::: {.callout-note collapse="true" icon="false"}
+## ✅ Solution
+
+Here is your report after Task 2:
+
+````markdown
+---
+title: "How do news media describe climate change?"
+author: "Your Name"
+date: today
+format: html
+execute:
+  warning: false
+  message: false
+---
+
+This is my solution for Task I.
+
+## Data
+
+```{{r}}
+#| label: setup
+
+library(tidyverse)
+library(quanteda)
+library(quanteda.textstats)
+
+load("data/news_climate_change.RData")
+data_climate <- corpus
+rm(corpus)
+
+tokens_climate <- data_climate |>
+  corpus(text_field = "text_clean") |>
+  tokens(remove_punct = TRUE,
+         remove_numbers = TRUE,
+         remove_symbols = TRUE) |>
+  tokens_tolower() |>
+  tokens_remove(stopwords("english"))
+
+dfm_terms <- tokens_climate |>
+  tokens_compound(pattern = phrase(c("climate change",
+                                     "climate crisis",
+                                     "global warming"))) |>
+  dfm() |>
+  dfm_select(pattern = c("climate_change", "climate_crisis", "global_warming"))
+```
+
+## Results
+
+### How often are the terms used?
+
+```{{r}}
+#| label: frequencies
+
+freq_terms <- textstat_frequency(dfm_terms)
+
+# save results for inline code
+top_term <- str_replace(freq_terms$feature[1], "_", " ")
+top_n <- format(freq_terms$frequency[1], big.mark = ",")
+```
+
+The most frequent term is "`r knitr::inline_expr("top_term")`" (`r knitr::inline_expr("top_n")` mentions).
+
+```{{r}}
+#| label: tbl-frequencies
+#| tbl-cap: "Frequency of the three terms across all articles"
+
+freq_terms |>
+  select(feature, frequency, docfreq) |>
+  knitr::kable(col.names = c("Term", "Frequency", "Number of articles"),
+               format.args = list(big.mark = ","))
+```
+
+### Do countries differ?
+
+```{{r}}
+#| label: fig-countries
+#| fig-cap: "Share of each term among all three terms, by country"
+
+textstat_frequency(dfm_terms, groups = country) |>
+  group_by(group) |>
+  mutate(share = frequency / sum(frequency)) |>
+  ggplot(aes(x = share, y = feature, fill = group)) +
+  geom_col(position = "dodge") +
+  labs(x = "Share of all three terms", y = NULL, fill = "Country") +
+  theme_minimal()
+```
+````
+
+✔️ Check: Your report should say "The most frequent term is "climate change" (14,771 mentions)." In the table, "global_warming" occurs 4,752 times and "climate_crisis" 75 times. In the figure, "global warming" accounts for about 30% of the three terms in the USA, but only about 16% in Germany.
+:::
+::::
+
+### Task 3 (Hard🔥🔥🔥)
+
+Finish your report:
+
+- Add your analysis of how the use of the three terms developed over time (Task 3 of Tutorial 6) as a **second figure with a caption**.
+- Report with **inline code** how many articles you excluded because no publication year between 2006 and 2018 could be extracted.
+- **Fold the code**, so that readers see the results first but can show the code with a click.
+- Render your report as an **HTML file and as a Word document** from the same `.qmd` file.
+
+*Hint*: Have a look at the Smart Hacks 1 and 2.
+
+::: callout-important
+## 🤖 You may use AI for this task
+
+As in Tutorial 6, you may use AI tools for this task. You remain responsible for your code: Make sure that you understand what each line does and check whether your report shows what you expect (see Tutorial 10).
+:::
+
+:::: {.content-hidden}
+::: {.callout-note collapse="true" icon="false"}
+## ✅ Solution
+
+Change the `format` in your YAML header:
+
+````markdown
+format:
+  html:
+    toc: true
+    embed-resources: true
+    code-fold: true
+  docx: default
+````
+
+Then, add the following at the end of your section `## Results`:
+
+````markdown
+### How has the use of the terms developed over time?
+
+```{{r}}
+#| label: year
+
+data_reduced <- data_climate |>
+  mutate(year = coalesce(
+    str_match(text_clean, "DATE:.{0,30}?\\b((19|20)\\d{2})\\b")[, 2],
+    str_extract(str_sub(text_clean, 1, 300), "\\b(19|20)\\d{2}\\b")
+  ) |>
+    as.numeric()) |>
+  filter(year %in% 2006:2018)
+
+n_excluded <- nrow(data_climate) - nrow(data_reduced)
+```
+
+We excluded `r knitr::inline_expr("n_excluded")` articles for which we could not extract a
+publication year between 2006 and 2018, which leaves `r knitr::inline_expr("nrow(data_reduced)")` articles.
+
+```{{r}}
+#| label: fig-time
+#| fig-cap: "Share of articles mentioning each term, by year and country"
+
+dfm_terms_reduced <- data_reduced |>
+  corpus(text_field = "text_clean") |>
+  tokens(remove_punct = TRUE,
+         remove_numbers = TRUE,
+         remove_symbols = TRUE) |>
+  tokens_tolower() |>
+  tokens_remove(stopwords("english")) |>
+  tokens_compound(pattern = phrase(c("climate change",
+                                     "climate crisis",
+                                     "global warming"))) |>
+  dfm() |>
+  dfm_select(pattern = c("climate_change", "climate_crisis", "global_warming"))
+
+n_articles <- docvars(dfm_terms_reduced) |>
+  count(year, country, name = "n_articles")
+
+dfm_terms_reduced |>
+  dfm_weight(scheme = "boolean") |>
+  dfm_group(groups = interaction(year, country, sep = "_")) |>
+  convert(to = "data.frame") |>
+  pivot_longer(-doc_id, names_to = "term", values_to = "articles") |>
+  separate(doc_id, into = c("year", "country"), sep = "_") |>
+  mutate(year = as.numeric(year)) |>
+  left_join(n_articles, by = c("year", "country")) |>
+  mutate(share = articles / n_articles) |>
+  ggplot(aes(x = year, y = share, color = term)) +
+  geom_line() +
+  facet_wrap(~ country) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(x = "Year", y = "Share of articles", color = "Term") +
+  theme_minimal()
+```
+````
+
+To create both formats at once, render in the console (you need the `quarto` package for this):
+
+```{r task-3-render, eval=FALSE, echo=TRUE}
+quarto::quarto_render("report_climate.qmd", output_format = "all")
+```
+
+✔️ Check: Your report should say that you excluded 16 articles, which leaves 4984 articles. You should find `report_climate.html` and `report_climate.docx` in your project folder.
+:::
+
+::: {.callout-note collapse="true" icon="false"}
+## 📄 The complete report
+
+Here is the complete report after Task 3.
+
+````markdown
+---
+title: "How do news media describe climate change?"
+author: "Your Name"
+date: today
+format:
+  html:
+    toc: true
+    embed-resources: true
+    code-fold: true
+  docx: default
+execute:
+  warning: false
+  message: false
+---
+
+This is my solution for Task I.
+
+## Data
+
+```{{r}}
+#| label: setup
+
+library(tidyverse)
+library(quanteda)
+library(quanteda.textstats)
+
+load("data/news_climate_change.RData")
+data_climate <- corpus
+rm(corpus)
+
+tokens_climate <- data_climate |>
+  corpus(text_field = "text_clean") |>
+  tokens(remove_punct = TRUE,
+         remove_numbers = TRUE,
+         remove_symbols = TRUE) |>
+  tokens_tolower() |>
+  tokens_remove(stopwords("english"))
+
+dfm_terms <- tokens_climate |>
+  tokens_compound(pattern = phrase(c("climate change",
+                                     "climate crisis",
+                                     "global warming"))) |>
+  dfm() |>
+  dfm_select(pattern = c("climate_change", "climate_crisis", "global_warming"))
+```
+
+## Results
+
+### How often are the terms used?
+
+```{{r}}
+#| label: frequencies
+
+freq_terms <- textstat_frequency(dfm_terms)
+
+# save results for inline code
+top_term <- str_replace(freq_terms$feature[1], "_", " ")
+top_n <- format(freq_terms$frequency[1], big.mark = ",")
+```
+
+The most frequent term is "`r knitr::inline_expr("top_term")`" (`r knitr::inline_expr("top_n")` mentions).
+
+```{{r}}
+#| label: tbl-frequencies
+#| tbl-cap: "Frequency of the three terms across all articles"
+
+freq_terms |>
+  select(feature, frequency, docfreq) |>
+  knitr::kable(col.names = c("Term", "Frequency", "Number of articles"),
+               format.args = list(big.mark = ","))
+```
+
+### Do countries differ?
+
+```{{r}}
+#| label: fig-countries
+#| fig-cap: "Share of each term among all three terms, by country"
+
+textstat_frequency(dfm_terms, groups = country) |>
+  group_by(group) |>
+  mutate(share = frequency / sum(frequency)) |>
+  ggplot(aes(x = share, y = feature, fill = group)) +
+  geom_col(position = "dodge") +
+  labs(x = "Share of all three terms", y = NULL, fill = "Country") +
+  theme_minimal()
+```
+
+### How has the use of the terms developed over time?
+
+```{{r}}
+#| label: year
+
+data_reduced <- data_climate |>
+  mutate(year = coalesce(
+    str_match(text_clean, "DATE:.{0,30}?\\b((19|20)\\d{2})\\b")[, 2],
+    str_extract(str_sub(text_clean, 1, 300), "\\b(19|20)\\d{2}\\b")
+  ) |>
+    as.numeric()) |>
+  filter(year %in% 2006:2018)
+
+n_excluded <- nrow(data_climate) - nrow(data_reduced)
+```
+
+We excluded `r knitr::inline_expr("n_excluded")` articles for which we could not extract a
+publication year between 2006 and 2018, which leaves `r knitr::inline_expr("nrow(data_reduced)")` articles.
+
+```{{r}}
+#| label: fig-time
+#| fig-cap: "Share of articles mentioning each term, by year and country"
+
+dfm_terms_reduced <- data_reduced |>
+  corpus(text_field = "text_clean") |>
+  tokens(remove_punct = TRUE,
+         remove_numbers = TRUE,
+         remove_symbols = TRUE) |>
+  tokens_tolower() |>
+  tokens_remove(stopwords("english")) |>
+  tokens_compound(pattern = phrase(c("climate change",
+                                     "climate crisis",
+                                     "global warming"))) |>
+  dfm() |>
+  dfm_select(pattern = c("climate_change", "climate_crisis", "global_warming"))
+
+n_articles <- docvars(dfm_terms_reduced) |>
+  count(year, country, name = "n_articles")
+
+dfm_terms_reduced |>
+  dfm_weight(scheme = "boolean") |>
+  dfm_group(groups = interaction(year, country, sep = "_")) |>
+  convert(to = "data.frame") |>
+  pivot_longer(-doc_id, names_to = "term", values_to = "articles") |>
+  separate(doc_id, into = c("year", "country"), sep = "_") |>
+  mutate(year = as.numeric(year)) |>
+  left_join(n_articles, by = c("year", "country")) |>
+  mutate(share = articles / n_articles) |>
+  ggplot(aes(x = year, y = share, color = term)) +
+  geom_line() +
+  facet_wrap(~ country) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(x = "Year", y = "Share of articles", color = "Term") +
+  theme_minimal()
+```
+````
+:::
+::::

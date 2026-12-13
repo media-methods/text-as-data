@@ -305,6 +305,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#take-aways" id="toc-take-aways" class="nav-link" data-scroll-target="#take-aways">💡 Take-Aways</a></li>
   <li><a href="#smart-hacks" id="toc-smart-hacks" class="nav-link" data-scroll-target="#smart-hacks">🤓 Smart Hacks</a></li>
   <li><a href="#more-tutorials-on-this" id="toc-more-tutorials-on-this" class="nav-link" data-scroll-target="#more-tutorials-on-this">📚 More tutorials on this</a></li>
+  <li>
+<a href="#test-your-knowledge" id="toc-test-your-knowledge" class="nav-link" data-scroll-target="#test-your-knowledge">📌 Test your knowledge</a>
+  <ul class="collapse">
+<li><a href="#task-1-easy" id="toc-task-1-easy" class="nav-link" data-scroll-target="#task-1-easy">Task 1 (Easy🔥)</a></li>
+  <li><a href="#task-2-medium" id="toc-task-2-medium" class="nav-link" data-scroll-target="#task-2-medium">Task 2 (Medium🔥🔥)</a></li>
+  <li><a href="#task-3-hard" id="toc-task-3-hard" class="nav-link" data-scroll-target="#task-3-hard">Task 3 (Hard🔥🔥🔥)</a></li>
+  </ul>
+</li>
   </ul></nav>
     </div>
 <!-- main -->
@@ -1204,10 +1212,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
 <li>Knuth, D. E. (1984). Literate programming. <em>The Computer Journal, 27</em>(2), 97-111. <a href="https://doi.org/10.1093/comjnl/27.2.97" class="uri">https://doi.org/10.1093/comjnl/27.2.97</a>
 </li>
+</ul></section><section id="test-your-knowledge" class="level2"><h2 class="anchored" data-anchor-id="test-your-knowledge">📌 Test your knowledge</h2>
+<p>In Tutorial 6, you analyzed 5,000 news articles on climate change from India, the USA, and Germany. In the following tasks, you turn your solutions to Tasks 1 to 3 of Tutorial 6 into a short Quarto report, step by step. Each task extends the report from the previous task.</p>
+<p>Make sure that the data <code>news_climate_change.RData</code> is saved in your subfolder <code>data</code> (see Tutorial 6).</p>
+<p>Important: If you are unsure about the solutions for Task I in R, check Tutorial 6. All solutions are online!</p>
+<section id="task-1-easy" class="level3"><h3 class="anchored" data-anchor-id="task-1-easy">Task 1 (Easy🔥)</h3>
+<p>Create a Quarto document called <code>report_climate.qmd</code>. The document should contain:</p>
+<ul>
+<li>a YAML header with a title, your name, today’s date, and HTML as the output format</li>
+<li>The sentence “This is my solution for Task I.”</li>
 </ul>
+<p><em>Hint</em>: Have a look at Sections 2.2 and 2.5. Remember to save your document at the top level of your project folder.</p>
+</section><section id="task-2-medium" class="level3"><h3 class="anchored" data-anchor-id="task-2-medium">Task 2 (Medium🔥🔥)</h3>
+<p>Extend your report. You can use the existing code for creating these numbers from Tutorial 6.</p>
+<ul>
+<li>Present the frequencies of the three terms from Tutorial 6 (climate change, climate crisis, global warming) as a <strong>formatted table with a caption</strong> (using <code><a href="https://rdrr.io/pkg/knitr/man/kable.html">knitr::kable()</a></code>).</li>
+<li>Add your bar chart from Task 2 of Tutorial 6 as a <strong>figure with a caption</strong>.</li>
+<li>Report the most frequent term and how often it occurs with <strong>inline code</strong> instead of typing the numbers by hand.</li>
+<li>Hide warnings and messages in all code chunks.</li>
+</ul>
+<p><em>Hint</em>: Rendering starts in a new, empty R session (see Section 2.9). Your document therefore needs to load all packages, including <code>quanteda.textstats</code>, and read in the data itself. Have a look at Sections 3.4 and 3.5 on captions (remember the prefixes <code>fig-</code> and <code>tbl-</code>!). To report a result with inline code, save it as an object in a code chunk first.</p>
+</section><section id="task-3-hard" class="level3"><h3 class="anchored" data-anchor-id="task-3-hard">Task 3 (Hard🔥🔥🔥)</h3>
+<p>Finish your report:</p>
+<ul>
+<li>Add your analysis of how the use of the three terms developed over time (Task 3 of Tutorial 6) as a <strong>second figure with a caption</strong>.</li>
+<li>Report with <strong>inline code</strong> how many articles you excluded because no publication year between 2006 and 2018 could be extracted.</li>
+<li>
+<strong>Fold the code</strong>, so that readers see the results first but can show the code with a click.</li>
+<li>Render your report as an <strong>HTML file and as a Word document</strong> from the same <code>.qmd</code> file.</li>
+</ul>
+<p><em>Hint</em>: Have a look at the Smart Hacks 1 and 2.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>🤖 You may use AI for this task
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>As in Tutorial 6, you may use AI tools for this task. You remain responsible for your code: Make sure that you understand what each line does and check whether your report shows what you expect (see Tutorial 10).</p>
+</div>
+</div>
 
 
-</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
